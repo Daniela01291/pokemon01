@@ -1,0 +1,158 @@
+<div class="container">
+  <h1 class="titulo-principal">
+    <i class="nes-pokeball"></i>
+    Arena Pokémon
+  </h1>
+
+  <div class="topo">
+    <a routerLink="/" class="nes-btn">&lt; Pokédex</a>
+  </div>
+
+  @if (carregando()) {
+    <div class="nes-container is-dark is-rounded">
+      <p>Carregando Pokémon...</p>
+    </div>
+  } @else if (erro()) {
+    <div class="nes-container is-dark is-rounded">
+      <p class="nes-text is-error">Não foi possível carregar os Pokémon. Recarregue a página.</p>
+    </div>
+  } @else if (fase() === 'selecao') {
+
+    <!-- ===== SELEÇÃO ===== -->
+    <div class="nes-container is-dark with-title painel-escolha">
+      <p class="title">Escolha seu Pokémon</p>
+
+      @if (escolhido(); as e) {
+        <p>
+          Você escolheu <span class="nes-text is-warning">{{ e.name.toUpperCase() }}</span>
+          (NV {{ nivelDe(e.id) }})
+        </p>
+      } @else {
+        <p>Clique em um Pokémon para escolher.</p>
+      }
+
+      <div class="acoes">
+        <button
+          type="button"
+          class="nes-btn is-error"
+          [class.is-disabled]="!escolhido()"
+          [disabled]="!escolhido()"
+          (click)="iniciarBatalha()"
+        >
+          Lutar!
+        </button>
+        <button type="button" class="nes-btn" (click)="zerarProgresso()">Zerar progresso</button>
+      </div>
+    </div>
+
+    <div class="grade">
+      @for (p of pokemons(); track p.id) {
+        <div
+          class="nes-container is-dark is-rounded cubinho"
+          [class.selecionado]="escolhido()?.id === p.id"
+          (click)="escolher(p)"
+        >
+          <span class="numero">#{{ p.id }}</span>
+          <img [src]="p.sprites.front_default" [alt]="p.name" class="sprite" />
+          <p class="nome">{{ p.name.toUpperCase() }}</p>
+          <p class="nivel nes-text is-warning">NV {{ nivelDe(p.id) }}</p>
+          <progress class="nes-progress is-primary" [value]="xpDe(p.id)" [max]="xpMax(p.id)"></progress>
+          <p class="vitorias">VITÓRIAS: {{ vitoriasDe(p.id) }}</p>
+        </div>
+      }
+    </div>
+
+  } @else {
+
+    <!-- ===== ARENA ===== -->
+    @if (jogador(); as jog) {
+      @if (inimigo(); as ini) {
+        <div class="nes-container is-dark with-title arena">
+          <p class="title">Batalha selvagem!</p>
+
+          <div class="campo">
+            <!-- Inimigo -->
+            <div class="lado inimigo">
+              <div class="nes-container is-dark is-rounded info">
+                <p class="nome-lutador">
+                  {{ ini.nome }} <span class="nes-text is-warning">NV {{ ini.nivel }}</span>
+                </p>
+                <progress [class]="'nes-progress ' + corHp(ini)" [value]="ini.hp" [max]="ini.hpMax"></progress>
+                <p class="hp-texto">HP {{ ini.hp }}/{{ ini.hpMax }}</p>
+              </div>
+              <img
+                [src]="ini.sprite"
+                [alt]="ini.nome"
+                class="sprite-grande"
+                [class.tremer]="tremerInimigo()"
+                [class.derrotado]="ini.hp === 0"
+              />
+            </div>
+
+            <!-- Jogador -->
+            <div class="lado jogador">
+              <img
+                [src]="jog.spriteCostas"
+                [alt]="jog.nome"
+                class="sprite-grande"
+                [class.tremer]="tremerJogador()"
+                [class.derrotado]="jog.hp === 0"
+              />
+              <div class="nes-container is-dark is-rounded info">
+                <p class="nome-lutador">
+                  {{ jog.nome }} <span class="nes-text is-warning">NV {{ nivelDe(jog.id) }}</span>
+                </p>
+                <progress [class]="'nes-progress ' + corHp(jog)" [value]="jog.hp" [max]="jog.hpMax"></progress>
+                <p class="hp-texto">HP {{ jog.hp }}/{{ jog.hpMax }}</p>
+                <progress class="nes-progress is-primary xp" [value]="xpDe(jog.id)" [max]="xpMax(jog.id)"></progress>
+                <p class="hp-texto">XP {{ xpDe(jog.id) }}/{{ xpMax(jog.id) }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mensagens -->
+        <div class="nes-container is-dark is-rounded dialogo">
+          @for (m of mensagens(); track $index) {
+            <p>{{ m }}</p>
+          }
+        </div>
+
+        <!-- Ações durante a batalha -->
+        @if (fase() === 'batalha') {
+          <div class="acoes">
+            <button type="button" class="nes-btn is-error" [class.is-disabled]="travado()" [disabled]="travado()" (click)="atacar(false)">Atacar</button>
+            <button type="button" class="nes-btn is-warning" [class.is-disabled]="travado()" [disabled]="travado()" (click)="atacar(true)">Golpe Forte</button>
+            <button type="button" class="nes-btn is-primary" [class.is-disabled]="travado()" [disabled]="travado()" (click)="defender()">Defender</button>
+            <button type="button" class="nes-btn" (click)="fugir()">Fugir</button>
+          </div>
+        }
+
+        <!-- Vitória -->
+        @if (fase() === 'vitoria') {
+          <div class="nes-container is-dark is-rounded resultado">
+            <p class="nes-text is-success">Vitória! Você ganhou +{{ ganhoXp() }} XP!</p>
+            @if (nivelNovo(); as novo) {
+              <p class="nes-text is-warning">{{ jog.nome }} subiu para o nível {{ novo }}!</p>
+            }
+            <div class="acoes">
+              <button type="button" class="nes-btn is-success" (click)="iniciarBatalha()">Próxima batalha</button>
+              <button type="button" class="nes-btn" (click)="trocarPokemon()">Trocar Pokémon</button>
+            </div>
+          </div>
+        }
+
+        <!-- Derrota -->
+        @if (fase() === 'derrota') {
+          <div class="nes-container is-dark is-rounded resultado">
+            <p class="nes-text is-error">Derrota! {{ jog.nome }} ficou sem HP.</p>
+            <div class="acoes">
+              <button type="button" class="nes-btn is-warning" (click)="iniciarBatalha()">Tentar novamente</button>
+              <button type="button" class="nes-btn" (click)="trocarPokemon()">Trocar Pokémon</button>
+            </div>
+          </div>
+        }
+      }
+    }
+  }
+</div>

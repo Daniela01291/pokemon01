@@ -1,0 +1,189 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 50px;
+}
+
+.titulo-principal {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+  color: #f7d51d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.topo {
+  margin-bottom: 20px;
+}
+
+.painel-escolha {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+/* ===== Grade de seleção ===== */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.cubinho {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 10px !important;
+  margin: 0 !important;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.15s steps(3), background-color 0.15s steps(3);
+}
+
+.cubinho:hover {
+  transform: translateY(-6px);
+  background-color: #2f343a;
+}
+
+.cubinho.selecionado {
+  background-color: #2f343a;
+  box-shadow: 0 0 0 4px #f7d51d;
+}
+
+.cubinho .numero {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  font-size: 0.6rem;
+  color: #adafbc;
+}
+
+.cubinho .sprite {
+  width: 96px;
+  height: 96px;
+  image-rendering: pixelated;
+  margin-top: 10px;
+}
+
+.cubinho .nome {
+  font-size: 0.75rem;
+  margin: 6px 0 4px;
+  color: #f7d51d;
+}
+
+.cubinho .nivel,
+.cubinho .vitorias {
+  font-size: 0.55rem;
+  margin: 4px 0;
+}
+
+.cubinho progress {
+  height: 12px;
+  margin: 4px 0;
+}
+
+/* ===== Arena ===== */
+.arena {
+  margin-bottom: 20px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.lado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.lado.inimigo {
+  justify-content: flex-end;
+}
+
+.lado.jogador {
+  justify-content: flex-start;
+}
+
+.info {
+  flex: 1;
+  min-width: 260px;
+  max-width: 420px;
+  padding: 12px !important;
+  margin: 0 !important;
+}
+
+.nome-lutador {
+  font-size: 0.75rem;
+  margin-bottom: 8px;
+}
+
+.info progress {
+  height: 16px;
+  margin-bottom: 4px;
+}
+
+.info progress.xp {
+  height: 10px;
+  margin-top: 8px;
+}
+
+.hp-texto {
+  font-size: 0.55rem;
+  margin: 0;
+  text-align: right;
+}
+
+.sprite-grande {
+  width: 144px;
+  height: 144px;
+  image-rendering: pixelated;
+  transition: opacity 0.4s steps(4), transform 0.4s steps(4);
+}
+
+.sprite-grande.tremer {
+  animation: tremer 0.35s steps(2);
+}
+
+.sprite-grande.derrotado {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+@keyframes tremer {
+  0%   { transform: translateX(0); }
+  25%  { transform: translateX(-10px); }
+  50%  { transform: translateX(10px); }
+  75%  { transform: translateX(-10px); }
+  100% { transform: translateX(0); }
+}
+
+.dialogo {
+  min-height: 110px;
+  margin-bottom: 20px;
+  font-size: 0.75rem;
+}
+
+.dialogo p {
+  margin: 6px 0;
+}
+
+.resultado {
+  text-align: center;
+  font-size: 0.8rem;
+}

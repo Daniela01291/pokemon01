@@ -1,0 +1,41 @@
+<div class="container">
+  <h1 class="titulo-principal">
+    <i class="nes-pokeball"></i>
+    Pokédex 8-Bit
+  </h1>
+
+  <!-- Gráfico -->
+  <div class="nes-container is-dark with-title" style="margin-bottom: 35px;">
+    <p class="title">Status Base (HP, Ataque, Defesa)</p>
+    <div class="grafico-container">
+      <canvas #graficoJogos></canvas>
+    </div>
+  </div>
+
+  <!-- Cubinhos -->
+  <div class="grade">
+    <div class="nes-container is-dark is-rounded cubinho" *ngFor="let p of pokemons">
+      <span class="numero">#{{ p.id }}</span>
+
+      <img [src]="p.sprites.front_default" [alt]="p.name" class="sprite" />
+
+      <p class="nome">{{ p.name | uppercase }}</p>
+
+      <p class="tipo">
+        <span class="nes-text is-warning">{{ p.types[0].type.name | uppercase }}</span>
+      </p>
+
+      <div class="stats">
+        <span class="nes-text is-error">HP {{ stat(p, 'hp') }}</span>
+        <span class="nes-text is-warning">ATK {{ stat(p, 'attack') }}</span>
+        <span class="nes-text is-success">DEF {{ stat(p, 'defense') }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão do jogo (abre em nova aba) -->
+  <div class="area-jogo">
+    <p class="chamada">Escolha seu Pokémon e suba de nível!</p>
+    <a routerLink="/batalha" target="_blank" class="nes-btn is-error">Jogar Batalha</a>
+  </div>
+</div>
